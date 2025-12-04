@@ -5,5 +5,6 @@
     <Platform Name="x86" />
   </Configurations>
   <Folder Name="/Solution Items/" />
+  <Project Path="AdventOfCode2025.Benchmarks/AdventOfCode2025.Benchmarks.csproj" />
   <Project Path="AdventOfCode2025/AdventOfCode2025.csproj" />
 </Solution>

@@ -1,12 +1,17 @@
 ﻿namespace AdventOfCode2025;
 
-public class Day04 : BaseDay
+public sealed class Day04 : BaseDay
 {
     private readonly bool[][] _input;
     
     public Day04()
     {
-        _input = File.ReadAllLines(InputFilePath)
+        _input = ParseInput(File.ReadAllLines(InputFilePath));
+    }
+
+    public bool[][] ParseInput(string[] inputLines)
+    {
+        return inputLines
             .Select(line => line.Select(c => c == '@').ToArray())
             .ToArray();
     }
@@ -33,7 +38,7 @@ public class Day04 : BaseDay
     {
         var count = 0;
         var queue = new Queue<(int X, int Y)>();
-        
+
         for (var i = 0; i < _input.Length; i++)
         {
             for (var j = 0; j < _input[i].Length; j++)
@@ -50,13 +55,13 @@ public class Day04 : BaseDay
             var newQueue = new HashSet<(int X, int Y)>();
             var oldCount = count;
             var nextInput = input.Copy();
-            
+
             while (queue.Count > 0)
             {
                 var current = queue.Dequeue();
 
                 if (!input[current.X][current.Y]) continue;
-                
+
                 var filledNeighbours = GetNeighbours(current.X, current.Y)
                     .Where(n => input[n.X][n.Y])
                     .ToArray();
@@ -65,7 +70,7 @@ public class Day04 : BaseDay
                 {
                     count++;
                     newQueue.UnionWith(filledNeighbours);
-                    
+
                     nextInput[current.X][current.Y] = false;
                 }
             }
@@ -76,7 +81,7 @@ public class Day04 : BaseDay
             queue = new Queue<(int X, int Y)>(newQueue);
             input = nextInput;
         }
-        
+
         return count.ToString();
     }
 
