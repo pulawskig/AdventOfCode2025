@@ -22,16 +22,6 @@ public class Day03 : BaseDay
         return FindJolts(12).ToString();
     }
 
-    private void SetupMemoiy()
-    {
-        _memoiy = new long?[_input.Length][];
-        var width = _input[0].Length;
-        for (var i = 0; i < _memoiy.Length; i++)
-        {
-            _memoiy[i] = new long?[width];
-        }
-    }
-
     private long FindJolts(int length)
     {
         var sum = 0L;
