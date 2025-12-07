@@ -32,9 +32,9 @@ public class Day07 : BaseDay
                     input[line.Index + 1][c.Index - 1] = input[line.Index + 1][c.Index - 1] with { Beams = 1 };
                     input[line.Index + 1][c.Index + 1] = input[line.Index + 1][c.Index + 1] with { Beams = 1 };
                 }
-                else if (below.Character == '.')
+                else
                 {
-                    input[line.Index + 1][c.Index] = input[line.Index + 1][c.Index] with { Beams = 1 };
+                    input[line.Index + 1][c.Index] = below with { Beams = 1 };
                 }
             }
         }
@@ -58,10 +58,9 @@ public class Day07 : BaseDay
                     input[line.Index + 1][current.Index - 1] = one with { Beams = one.Beams + current.Item.Beams };
                     input[line.Index + 1][current.Index + 1] = two with { Beams = two.Beams + current.Item.Beams };
                 }
-                else if (below.Character == '.')
+                else
                 {
-                    var next = input[line.Index + 1][current.Index];
-                    input[line.Index + 1][current.Index] = next with { Beams = next.Beams + current.Item.Beams };
+                    input[line.Index + 1][current.Index] = below with { Beams = below.Beams + current.Item.Beams };
                 }
             }
         }
