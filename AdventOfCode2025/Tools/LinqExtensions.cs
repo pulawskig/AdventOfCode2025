@@ -10,4 +10,9 @@ public static class LinqExtensions
             yield return item;
         }
     }
+    
+    public static IEnumerable<T> WrapInEnumerable<T>(this T item)
+    {
+        yield return item;
+    }
 }
