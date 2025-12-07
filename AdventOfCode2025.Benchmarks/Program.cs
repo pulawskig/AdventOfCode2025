@@ -1,4 +1,4 @@
 ﻿using AdventOfCode2025.Benchmarks;
 using BenchmarkDotNet.Running;
 
-BenchmarkRunner.Run<Day04>();
+BenchmarkRunner.Run<Day05>();
