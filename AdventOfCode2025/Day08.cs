@@ -36,7 +36,7 @@ public class Day08 : BaseDay
             .Take(_pairCount)
             .ToArray();
 
-        List<List<Point3d>> circuits = new();
+        List<HashSet<Point3d>> circuits = new();
         foreach (var (first, second, _) in distances)
         {
             var firstCircuit = circuits.FirstOrDefault(x => x.Contains(first));
@@ -56,7 +56,7 @@ public class Day08 : BaseDay
             }
             else if (firstCircuit != secondCircuit)
             {
-                firstCircuit.AddRange(secondCircuit);
+                firstCircuit.UnionWith(secondCircuit);
                 circuits.Remove(secondCircuit);
             }
         }
@@ -78,7 +78,7 @@ public class Day08 : BaseDay
             .OrderBy(x => x.Distance)
             .ToArray();
         
-        List<List<Point3d>> circuits = new();
+        List<HashSet<Point3d>> circuits = new();
         var lastDistance = 0L;
         
         foreach (var (first, second, _) in distances)
@@ -105,7 +105,7 @@ public class Day08 : BaseDay
             }
             else if (firstCircuit != secondCircuit)
             {
-                firstCircuit.AddRange(secondCircuit);
+                firstCircuit.UnionWith(secondCircuit);
                 circuits.Remove(secondCircuit);
             }
         }
